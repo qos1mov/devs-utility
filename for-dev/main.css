@@ -22,7 +22,7 @@
   --tok-punc: #8b949e;
   --tok-text: #e6edf3;
   --font: ui-monospace, "SF Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
-  --max: 760px;
+  --max: 900px;
   --col-left: 200px;
   --header-h: 48px;
 }
@@ -118,6 +118,103 @@ body {
   padding: 0;
   text-align: left;
 }
+
+/* —— code | preview split —— */
+.demo-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid #3b82f6;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 0 0 28px;
+  min-height: 200px;
+}
+
+.demo-code {
+  background: #000;
+  color: #e8e8e8;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #3b82f6;
+  min-width: 0;
+}
+
+.demo-preview {
+  background: #fff;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.demo-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  padding: 10px 14px;
+  color: #3b82f6;
+  border-bottom: 1px solid #1c1c1c;
+}
+
+.demo-label-light {
+  border-bottom-color: #e5e5e5;
+  color: #3b82f6;
+}
+
+.demo-code .codebox-pre {
+  margin: 0;
+  padding: 16px 14px;
+  flex: 1;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.demo-code .codebox-pre code {
+  font-family: inherit;
+  white-space: pre;
+}
+
+.demo-preview-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #fff;
+}
+
+.demo-preview-body p {
+  margin: 0;
+}
+
+/* keep token colors on dark code pane */
+.demo-code .tok-tag { color: #79c0ff; }
+.demo-code .tok-attr { color: #7ee787; }
+.demo-code .tok-str { color: #a5d6ff; }
+.demo-code .tok-punc { color: #8b949e; }
+.demo-code .tok-text { color: #e6edf3; }
+
+@media (max-width: 640px) {
+  .demo-split {
+    grid-template-columns: 1fr;
+  }
+  .demo-code {
+    border-right: none;
+    border-bottom: 1px solid #3b82f6;
+  }
+}
+
+/* legacy codebox (if any) */
+.codebox {
+  margin: 0 0 28px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
 
 /* —— codebox —— */
 .codebox {
