@@ -1,68 +1,96 @@
+/* TIMELESS — Tips / Quick Reference panel */
+
 .tip {
-    position: absolute;
-    top: 1500px;
-    width: 1000px;
-    background-color: #313337;
-    border: 3px solid rgb(255, 225, 0);
-    border-radius: 50px;
+  position: relative;
+  top: auto;
+  width: 100%;
+  max-width: 100%;
+  background: var(--surface, #080808);
+  border: 1px solid var(--border, #222222);
+  border-radius: 4px;
+  padding: 24px;
+  margin: 0 0 48px;
 }
 
 .tip-text {
-    position: relative;
-    top: -100px;
-    left: 46%;
-    font-size: 30px;
-    color: rgb(255, 225, 0);
-    font-weight: 700;
+  position: static;
+  top: auto;
+  left: auto;
+  font-size: 13px;
+  color: var(--text-muted, #737373);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 16px;
 }
 
 .content-name {
-    color: skyblue;
-    text-align: center;
-    font-size: 18px;
-    margin: -20px 0px;
-    letter-spacing: 2px;
-    font-weight: 600;
-    padding: 10px 0px 10px;
+  color: var(--text, #F5F5F5);
+  text-align: left;
+  font-size: 15px;
+  margin: 24px 0 8px;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  padding: 0;
+  border-bottom: 1px solid var(--border-subtle, #181818);
+  padding-bottom: 6px;
+}
+
+.content-name:first-of-type {
+  margin-top: 0;
 }
 
 .content-subname {
-    color: rgb(234, 234, 234);
-    text-align: center;
-    padding: 10px;
-    font-weight: 600;
-    font-size: 16px;
-    margin: 0px 0px 10px 0px;
+  color: var(--text-secondary, #A0A0A0);
+  text-align: left;
+  padding: 12px 0 4px;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0;
 }
 
 .tip .content {
-    color: rgb(66, 246, 255);
-    font-size: 16px;
-    text-align: center;
-    padding: 20px;
-    letter-spacing: 2px;
-    font-weight: 400;
-    margin: 10px 0px 5px 0px;
+  color: var(--text-secondary, #A0A0A0);
+  font-size: 13px;
+  text-align: left;
+  padding: 6px 0;
+  letter-spacing: 0;
+  font-weight: 400;
+  margin: 0;
+  font-family: var(--mono, "SF Mono", Consolas, monospace);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-subtle, #181818);
+}
+
+.tip .content:last-child {
+  border-bottom: none;
 }
 
 .equal {
-    color: rgb(89, 255, 0);
+  color: var(--text-muted, #737373);
 }
 
 .tip-code {
-    color: white;
+  color: var(--text, #F5F5F5);
 }
 
 .tip .content .name {
-    font-size: 16px;
-    color: rgb(240, 240, 240);
-    font-weight: 600;
+  font-size: 13px;
+  color: var(--code-name, #93C5FD);
+  font-weight: 500;
 }
 
 .tip-code-helper {
-    background-color: black;
-    padding: 5px;
-    margin-right: 5px;
-    border-radius: 10px;
-    color: pink;
+  background: var(--elevated, #101010);
+  padding: 2px 6px;
+  margin-right: 0;
+  border-radius: 3px;
+  color: var(--code-value, #F9A8D4);
+  border: 1px solid var(--border-subtle, #181818);
+  font-size: 12px;
 }
