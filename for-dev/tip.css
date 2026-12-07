@@ -1,4 +1,4 @@
-/* Reference list — minimal */
+/* Reference — same column grid + hover */
 
 .tip {
   position: relative;
@@ -14,14 +14,14 @@
 
 .tip-text {
   position: static;
-  font-size: 11px;
+  font-size: 10px;
   color: var(--text-muted, #555);
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   margin: 0 0 12px;
   padding-bottom: 6px;
-  border-bottom: 1px solid var(--border, #1a1a1a);
+  border-bottom: 1px solid var(--border, #1c1c1c);
 }
 
 .content-name {
@@ -32,7 +32,7 @@
   letter-spacing: 0;
   font-weight: 600;
   padding: 0 0 4px;
-  border-bottom: 1px solid var(--border-subtle, #141414);
+  border-bottom: 1px solid var(--border-subtle, #151515);
 }
 
 .content-name:first-of-type { margin-top: 0; }
@@ -40,7 +40,7 @@
 .content-subname {
   color: var(--text-muted, #555);
   text-align: left;
-  padding: 10px 0 2px;
+  padding: 12px 0 4px;
   font-weight: 500;
   font-size: 10px;
   letter-spacing: 0.03em;
@@ -52,23 +52,29 @@
   color: var(--text-secondary, #8a8a8a);
   font-size: 12px;
   text-align: left;
-  padding: 4px 0;
+  padding: 6px 10px;
+  margin: 0 -10px;
   letter-spacing: 0;
   font-weight: 400;
-  margin: 0;
   font-family: inherit;
   display: grid;
-  grid-template-columns: 100px 1fr;
-  gap: 8px;
-  align-items: baseline;
-  border-bottom: 1px solid var(--border-subtle, #141414);
+  grid-template-columns: var(--col-left, 200px) 1fr;
+  column-gap: 24px;
+  align-items: center;
+  border-bottom: 1px solid var(--border-subtle, #151515);
+  border-radius: 2px;
+  transition: background 0.12s ease;
 }
 
 .tip .content:last-child { border-bottom: none; }
 
+.tip .content:hover {
+  background: var(--hover, #141414);
+}
+
 .equal { display: none; }
 
-.tip-code { color: var(--text-secondary, #8a8a8a); }
+.tip-code { color: var(--code-value, #c9a0d9); }
 
 .tip .content .name {
   font-size: 12px;
@@ -84,4 +90,11 @@
   color: var(--code-value, #c9a0d9);
   border: none;
   font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .tip .content {
+    grid-template-columns: 1fr;
+    row-gap: 2px;
+  }
 }
